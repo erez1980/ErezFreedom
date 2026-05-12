@@ -1,0 +1,330 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #wrap {
+    min-height: 640px;
+    background: linear-gradient(160deg, #1a0010 0%, #2d0018 40%, #3d0020 100%);
+    border-radius: 16px;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    color: #fff;
+    direction: rtl;
+  }
+
+  .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .heart-float {
+    position: absolute;
+    animation: floatUp var(--fd) ease-in infinite;
+    opacity: 0;
+    font-size: var(--fs);
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(var(--rot)); }
+    15%  { opacity: 0.8; }
+    85%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-320px) scale(1.1) rotate(calc(var(--rot) + 20deg)); }
+  }
+
+  .star-dot {
+    position: absolute;
+    background: #ff6b9d;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    opacity: 0.5;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.15; transform: scale(0.8); }
+    to   { opacity: 0.8;  transform: scale(1.3); }
+  }
+
+  .sun-wrap { margin: 0 auto 0.6rem; }
+
+  .sun-circle {
+    width: 86px; height: 86px;
+    background: radial-gradient(circle at 38% 38%, #ff9eb5, #e8003d 55%, #9b001f 100%);
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 0 0 40px #e8003d55, 0 0 80px #e8003d22;
+    animation: pulse 3s ease-in-out infinite;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 40px #e8003d55, 0 0 80px #e8003d22; }
+    50%      { box-shadow: 0 0 70px #e8003daa, 0 0 130px #e8003d44; }
+  }
+
+  .title {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #ff9eb5;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff6b8a;
+    margin-bottom: 0.15rem;
+    text-shadow: 0 0 20px #e8003d66;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: #c0607a;
+    margin-bottom: 1.4rem;
+    letter-spacing: 1px;
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    max-width: 420px;
+    margin: 0 auto 1rem;
+  }
+
+  .unit-box {
+    background: rgba(232,0,61,0.12);
+    border: 1px solid rgba(232,0,61,0.3);
+    border-radius: 12px;
+    padding: 12px 6px 9px;
+  }
+
+  .unit-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff6b8a;
+    line-height: 1;
+    text-shadow: 0 0 10px #e8003d44;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unit-label {
+    font-size: 10px;
+    font-weight: 300;
+    color: #c0607a;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .progress-wrap { max-width: 380px; margin: 0 auto 1rem; }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #c0607a;
+    margin-bottom: 5px;
+  }
+
+  .progress-bar { height: 6px; background: rgba(232,0,61,0.15); border-radius: 3px; overflow: hidden; }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9b001f, #e8003d, #ff6b8a);
+    border-radius: 3px;
+    transition: width 1s linear;
+  }
+
+  .beach-scene { width: 100%; max-width: 420px; margin: 0 auto; height: 100px; border-radius: 12px; overflow: hidden; }
+
+  .msg-box {
+    max-width: 380px;
+    margin: 0.9rem auto 0;
+    background: rgba(232,0,61,0.1);
+    border: 1px solid rgba(232,0,61,0.25);
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .msg-text {
+    font-size: 14px;
+    color: #ffb3c6;
+    line-height: 1.65;
+    font-weight: 300;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .msg-text.visible { opacity: 1; }
+
+  .bottom-hearts {
+    font-size: 20px;
+    margin-top: 0.8rem;
+    animation: hb 1.8s ease-in-out infinite;
+    display: block;
+    letter-spacing: 6px;
+  }
+
+  @keyframes hb {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+</style>
+
+<div id="wrap">
+  <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">ספירה לאחור לחופש של ארז ברזאני</h2>
+  <div class="particles" id="particles"></div>
+
+  <div class="sun-circle">💗</div>
+
+  <p class="title" style="margin-top:0.5rem">חופש — אהבה — חיים</p>
+  <p class="name">ארז ברזאני</p>
+  <p class="subtitle">31 דצמבר 2026 — יום החופש</p>
+
+  <div class="countdown-grid">
+    <div class="unit-box"><div class="unit-num" id="days">---</div><div class="unit-label">ימים</div></div>
+    <div class="unit-box"><div class="unit-num" id="hours">--</div><div class="unit-label">שעות</div></div>
+    <div class="unit-box"><div class="unit-num" id="minutes">--</div><div class="unit-label">דקות</div></div>
+    <div class="unit-box"><div class="unit-num" id="seconds">--</div><div class="unit-label">שניות</div></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>אפריל 2025</span>
+      <span id="pct">...%</span>
+      <span>31.12.2026</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+  </div>
+
+  <div class="beach-scene">
+    <svg width="100%" height="100" viewBox="0 0 420 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a0010"/>
+          <stop offset="100%" stop-color="#4a0025"/>
+        </linearGradient>
+        <linearGradient id="se" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b0033"/>
+          <stop offset="100%" stop-color="#3d0018"/>
+        </linearGradient>
+      </defs>
+      <rect width="420" height="100" fill="url(#sk)"/>
+      <circle cx="210" cy="52" r="24" fill="#e8003d" opacity="0.9"/>
+      <circle cx="210" cy="52" r="30" fill="#e8003d" opacity="0.15"/>
+      <rect y="65" width="420" height="35" fill="url(#se)"/>
+      <path d="M0 65 Q105 59 210 65 Q315 71 420 65" fill="none" stroke="#ff6b8a" stroke-width="0.8" opacity="0.4"/>
+      <path d="M0 68 Q80 64 160 68 Q240 72 320 67 Q370 64 420 68" fill="none" stroke="#ff9eb5" stroke-width="0.6" opacity="0.3"/>
+      <text x="60" y="58" font-size="16">🌹</text>
+      <text x="330" y="56" font-size="16">🌹</text>
+      <text x="205" y="49" font-size="11" fill="#ffb3c6" text-anchor="middle" font-family="Arial">♥</text>
+    </svg>
+  </div>
+
+  <div class="msg-box"><p class="msg-text" id="msg"></p></div>
+
+  <span class="bottom-hearts">♥ ♥ ♥</span>
+</div>
+
+<script>
+(function(){
+  const messages = [
+    "כל בוקר שאתה קם הוא צעד נוסף לעבר הגרסה הטובה ביותר שלך 💖",
+    "אדם שעבר סערה ויוצא ממנה — הוא אדם שיודע מה הוא שווה ✨",
+    "יש מישהי שחולמת על מישהו בדיוק כמוך — היא רק מחכה שתהיה חופשי 💗",
+    "זוגיות אמיתית מרגישה כמו בית — לא כמו כלא. שלך מגיע לך 🏡",
+    "הלב שלך לא נשבר — הוא מתחזק לאהבה שתגיע 💪💕",
+    "אחרי כל פרק קשה, מגיע פרק שגורם לך לחייך בשינה 😊",
+    "החופש הוא לא סוף — הוא ההתחלה שתמיד הגיע לך 🌅",
+    "עתיד מאושר לא מתחיל בפרק הבא — הוא כבר מתחיל עכשיו 🌹",
+    "הגרסה הבאה שלך תאהב לחיות. סומכים עליה 💖",
+    "ארז, אתה לא לבד — יש שמש שמחכה מהצד השני של העננים ☀️",
+    "האהבה האמיתית שלך תדע להעריך כל שכבה שיש בך 🥰",
+    "כשהלב קל — כל דבר אחר הופך לקל יותר ♥️",
+    "אדם מאושר מושך אושר. אתה כבר בדרך 🌟",
+    "הדמעות שהיו — הן השקיה לאדמה שמשם יגדל הטוב ביותר 🌷",
+    "מגיע לך מישהי שתביט בך ותרגיש הכי בשלב בעולם 👁️💕",
+    "התאריך הזה לא סוף פרק — הוא כרטיס יציאה לחיים חדשים 🎫",
+    "קשרים בריאים קיימים. אתה תדע לזהות אחד כזה כשיגיע 💞",
+    "כל יום שעובר — אתה יותר קרוב לגרסה שלך שחיה בשמחה 🎶",
+    "הלב שלך ראוי לאהבה שמגיעה בלי תנאים ובלי פחד 💝",
+    "ארז — הפרק הבא שלך יהיה הטוב ביותר. זה לא הבטחה, זו עובדה 🔥💖"
+  ];
+
+  const shuffled = [...messages].sort(() => Math.random() - 0.5);
+  let idx = 0;
+  const el = document.getElementById('msg');
+
+  function showMsg() {
+    el.classList.remove('visible');
+    setTimeout(() => {
+      el.textContent = shuffled[idx % shuffled.length];
+      idx++;
+      el.classList.add('visible');
+    }, 400);
+  }
+
+  setTimeout(showMsg, 600);
+  setInterval(showMsg, 7000);
+
+  const parts = document.getElementById('particles');
+  const heartChars = ['♥','❤','💕','💖','💗','💓','💞','💝'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    const fd = (Math.random() * 8 + 6).toFixed(1);
+    const fs = (Math.random() * 14 + 10).toFixed(0);
+    const rot = (Math.random() * 30 - 15).toFixed(0);
+    h.style.cssText = `left:${Math.random()*90+5}%;bottom:0;--fd:${fd}s;--fs:${fs}px;--rot:${rot}deg;animation-delay:${(Math.random()*8).toFixed(1)}s;color:hsl(${Math.floor(Math.random()*30+340)},90%,${Math.floor(Math.random()*20+60)}%)`;
+    h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    parts.appendChild(h);
+  }
+
+  const starsEl = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const sz = Math.random() * 2 + 1;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*70}%;left:${Math.random()*100}%;--d:${(Math.random()*3+2).toFixed(1)}s;animation-delay:${(Math.random()*4).toFixed(1)}s`;
+    starsEl.appendChild(s);
+  }
+
+  const target = new Date('2026-12-31T00:00:00');
+  const startDate = new Date('2025-04-01T00:00:00');
+  const totalMs = target - startDate;
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    const now = new Date();
+    const diff = target - now;
+    if(diff <= 0){
+      ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
+      document.getElementById('pfill').style.width = '100%';
+      document.getElementById('pct').textContent = '100%';
+      return;
+    }
+    document.getElementById('days').textContent = Math.floor(diff/86400000);
+    document.getElementById('hours').textContent = pad(Math.floor((diff%86400000)/3600000));
+    document.getElementById('minutes').textContent = pad(Math.floor((diff%3600000)/60000));
+    document.getElementById('seconds').textContent = pad(Math.floor((diff%60000)/1000));
+
+    const elapsed = now - startDate;
+    const pct = Math.min(100, Math.max(0, Math.round((elapsed/totalMs)*100)));
+    document.getElementById('pfill').style.width = pct+'%';
+    document.getElementById('pct').textContent = pct+'%';
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
